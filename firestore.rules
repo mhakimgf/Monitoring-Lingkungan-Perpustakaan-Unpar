@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Koleksi sensor nodes (telemetri 4 node di perpustakaan)
+    match /nodes/{nodeId} {
+      allow read: if true; // Dashboard bisa membaca status node
+      allow write: if true; // NodeMCU / IoT devices bisa memperbarui status
+      
+      match /history/{historyId} {
+        allow read: if true;
+        allow write: if true;
+      }
+    }
+
+    // Koleksi alert kebisingan dan log kejadian
+    match /alerts/{alertId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Koleksi konfigurasi threshold sistem
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if request.auth != null; // Hanya user login yang bisa ubah setting
+    }
+
+    // Default: izinkan akses untuk user terotentikasi
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies & Build Artifacts
+webapp/node_modules/
+webapp/dist/
+.firebase/
+*.log
+.env
+.env.*
+
+# Internal Agent Notes, Local Docs & Legacy Test Sketches
+agents/
+docs/
+firmware/local_html/
+firmware/proximity_test_esp8266/
+firmware/sensor_test_analog/
+firmware/test_koneksi_wifi/
+firmware/test_max9814/
+firmware/nodemcu_unpar_firebase_gateway/
